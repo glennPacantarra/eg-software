@@ -1,7 +1,13 @@
 import "../styles/Cashier.css";
 
 import { useMemo, useState } from "react";
-import { Search, Trash2, Delete, Printer } from "lucide-react";
+import {
+  Search,
+  Trash2,
+  Delete,
+  Printer,
+  DivideSquareIcon,
+} from "lucide-react";
 
 // import { products } from "./data/products";
 
@@ -107,37 +113,107 @@ export default function Cashier() {
     });
 
   return (
-    <main className="min-h-screen border-2 border-amber-400 bg-white text-[#242424] p-4">
+    <main className="grid grid-cols-2 gap-8 min-h-screen border-5 pb-10 bg-white text-[#242424] p-2">
       {/* MAIN LAYOUT */}
-      <div className="grid border-2 border-b-fuchsia-950">
-        <section className="">
-          <header className="flex flex-row-reverse md:flex-row  padding-2 h-20 ">
-            <div className=" ">
-              <div className="flex flex-row ">
-                <div className=" flex initial-logo font-serif text-2xl">EG</div>
-                <div className="ml-2">
-                  <img
-                    className="relative -scale-x-100"
-                    src="../../public/image/knight.png"
-                    alt="Logo"
-                    width={35}
-                    height={35}
-                  />
+
+      {/* leftside */}
+      <div className="flex flex-col gap-4 ">
+        <header className="h-15 pb-3">
+          <div className="flex flex-row ">
+            <div className=" initial-logo font-serif text-2xl">E</div>
+            <div className="relative -left-2.5 initial-logo font-serif text-2xl">
+              G
+            </div>
+            <img
+              className="relative -scale-x-100"
+              src="../../public/image/knight.png"
+              alt="Logo"
+              width={35}
+              height={35}
+            />
+          </div>
+
+          <div className=" font-serif text-[9px] leading-tight tracking-wide ">
+            <p className=" initial-logo text-blue-950 font-medium text-[10px] ">
+              EmelGabb
+            </p>
+            <p className=" emelgabb-txt text-blue-950 font-medium text-[10px]">
+              Trading System
+            </p>
+          </div>
+        </header>
+        {/* left side  */}
+        {/* cashier info */}
+        <div className=" hidden md:flex flex-1 pl-4  pt-4 rounded-2xl  bg-[#0E172C]  ">
+          <div className="grid grid-cols-3 gap-2 text-[11px] w-full  text-gray-400">
+            <div className="grid-col-2 p-1.5 ">
+              <p className="font-sans font-extrabold text-lg">Cash Details</p>
+              <div className="grid  grid-rows-3  ml-2 mt-2   ">
+                <div className="mt-2">
+                  Cash Spend :<span className="ml-2 text-gray-700">0.00</span>
+                </div>
+                <div className="mt-2">
+                  Total Cash Today :
+                  <span className="ml-2 text-gray-700">100,000.00</span>
+                </div>
+                <div className="mt-2">
+                  Cash On Hand :
+                  <span className="ml-2 text-gray-700">100,000.00</span>
                 </div>
               </div>
-
-              <div className=" font-serif text-[9px] leading-tight tracking-wide ">
-                <p className="  text-blue-950 font-semibold emelgabb-text">
-                  EmelGabb
-                </p>
-
-                <p className=" text-blue-950 text-[9px] emelgabb-text">
-                  Trading System
-                </p>
+            </div>
+            <div className="grid-col-2 p-1.5 ">
+              <p className="font-sans font-extrabold text-lg">Cashier Info</p>
+              <div className="mt-2 ml-2.5">
+                Cashier:<span className="ml-2 text-gray-700">Glenn</span>
+              </div>
+              <div className="mt-2 ml-2.5">
+                Weigher:<span className="ml-2 text-gray-700">Mak</span>
               </div>
             </div>
-          </header>
-        </section>
+
+            <div className="grid-col-2 p-1.5 ">
+              <p className="font-sans font-extrabold text-lg">Customer Info</p>
+              <div className="mt-2 ml-2.5">
+                Customer:<span className="ml-2 text-gray-700">John</span>
+              </div>
+              <div className="mt-2 ml-2.5">
+                Status:<span className="ml-2 text-gray-700">Regular</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* scrap btn search section */}
+        <div className=" flex-3 rounded-2xl col-span-5 bg-[#0E172C]   ">
+          <div className="grid grid-cols-6">
+            <div className="ml-15 mt-14 flex h-10 col-span-5 overflow-hidden rounded-xl border border-blue-200 ">
+              <div className="flex m-5 items-center justify-center text-blue-300">
+                <Search size={22} strokeWidth={1.2} />
+              </div>
+
+              <input
+                type="text"
+                placeholder="Search product..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="min-w-0 flex-1 border-l  text-blue-50 px-3 text-xs outline-none"
+              />
+
+              <button
+                onClick={() => setSearch("")}
+                className="w-32 border-l text-blue-50 text-xs transition hover:bg-blue-200"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* rightside */}
+      <div className="flex flex-col gap-4">
+        <div className=" flex-2 border-2 rounded-2xl col-span-5  bg-[#0E172C]   "></div>
+        <div className=" flex-3 border-2 rounded-2xl col-span-5  bg-[#0E172C]  "></div>
       </div>
     </main>
   );
@@ -203,26 +279,26 @@ export default function Cashier() {
 //           </div>
 
 //           {/* SEARCH */}
-//           <div className="mt-14 flex h-11 overflow-hidden rounded-full border border-[#15274d]">
-//             <div className="flex w-14 items-center justify-center">
-//               <Search size={22} strokeWidth={1.3} />
-//             </div>
+// <div className="mt-14 flex h-11 overflow-hidden rounded-full border border-[#15274d]">
+//   <div className="flex w-14 items-center justify-center">
+//     <Search size={22} strokeWidth={1.3} />
+//   </div>
 
-//             <input
-//               type="text"
-//               placeholder="Search product..."
-//               value={search}
-//               onChange={(e) => setSearch(e.target.value)}
-//               className="min-w-0 flex-1 border-l border-gray-200 px-3 text-xs outline-none"
-//             />
+//   <input
+//     type="text"
+//     placeholder="Search product..."
+//     value={search}
+//     onChange={(e) => setSearch(e.target.value)}
+//     className="min-w-0 flex-1 border-l border-gray-200 px-3 text-xs outline-none"
+//   />
 
-//             <button
-//               onClick={() => setSearch("")}
-//               className="w-32 border-l border-gray-200 text-xs transition hover:bg-gray-50"
-//             >
-//               Search
-//             </button>
-//           </div>
+//   <button
+//     onClick={() => setSearch("")}
+//     className="w-32 border-l border-gray-200 text-xs transition hover:bg-gray-50"
+//   >
+//     Search
+//   </button>
+// </div>
 
 //           {/* PRODUCT GRID */}
 //           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">

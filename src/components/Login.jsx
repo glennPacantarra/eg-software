@@ -30,11 +30,11 @@ function Login() {
   };
   return (
     <main className="min-h-screen  bg-white p-1 md:p-5">
-      <div className=" mx-auto grid min-h-[calc(100vh-40px)] max-w-[1600px] grid-cols-1 overflow-hidden rounded-2xl bg-white md:grid-cols-2">
+      <div className=" mx-auto grid gap-4 min-h-[calc(100vh-40px)] max-w-[1600px] grid-cols-1 overflow-hidden rounded-2xl bg-white md:grid-cols-2">
         {/* LEFT BRANDING PANEL */}
         <section className="hidden md:flex  relative  min-h-120   items-center overflow-hidden rounded-2xl bg-[#14213e] px-9 py-12 md:min-h-full md:px-10 lg:px-12 ">
           <div
-            className="pointer-events-none absolute -right-50  top-1/2 h-[55%] transform -scale-x-100 w-[75%] -translate-y-1/2 bg-contain bg-right bg-no-repeat opacity-50"
+            className="pointer-events-none absolute -right-50  top-1/2 h-[70%] transform -scale-x-100 w-[75%] -translate-y-1/2 bg-contain bg-right bg-no-repeat opacity-50"
             style={{
               backgroundImage: "url('../../public/image/knight.png')",
             }}
@@ -45,10 +45,10 @@ function Login() {
             {/* EG Logo */}
             <div className="mb-7 flex items-center">
               <div className="relative flex h-28 w-36 items-center">
-                <span className=" initial-logo absolute left-0  text-[150px] leading-none tracking-[-18px] text-white">
+                <span className="  initial-logo absolute left-0 text-amber-50  text-[150px] leading-none">
                   E
                 </span>
-                <span className=" initial-logo absolute left-12.5  text-[150px] leading-none text-white">
+                <span className=" initial-logo absolute left-12.5  text-amber-50 text-[150px] leading-none ">
                   G
                 </span>
               </div>
@@ -71,7 +71,7 @@ function Login() {
         </section>
 
         {/* RIGHT LOGIN PANEL */}
-        <section className="grid  grid-cols-1 border-2 rounded-2xl bg-white px-4 py-8 sm:px-6 lg:px-8 md:ml-0 md:rounded-none md:border-l md:border-gray-200 md:bg-[#f9f9f9]">
+        <section className="grid  grid-cols-1 border-2 rounded-2xl bg-white px-4 py-8   md:border-gray-200 md:bg-blue-50 ">
           <div className="flex flex-col justify-center px-4 py-8 sm:px-6 lg:px-8">
             {/* Header */}
             <div className="mb-9">
@@ -101,7 +101,7 @@ function Login() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
-                  className="h-15 w-full rounded-full border border-[#b9dff5] bg-white px-5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#14213e] focus:ring-2 focus:ring-[#14213e]/10"
+                  className="h-13 w-full rounded-full border border-[#b9dff5] bg-white px-5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-e-blue-400 focus:ring-1 focus:ring-blue-400"
                 />
               </div>
 
@@ -122,7 +122,7 @@ function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="h-15 w-full rounded-full border border-[#b9dff5] bg-white px-5 pr-12 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#14213e] focus:ring-2 focus:ring-[#14213e]/10"
+                    className="h-13 w-full rounded-full border border-[#b9dff5] bg-white px-5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-e-blue-400 focus:ring-1 focus:ring-blue-400"
                   />
 
                   <button
@@ -148,7 +148,7 @@ function Login() {
               {/* Login Button */}
               <button
                 type="submit"
-                className="h-15 w-full mt-auto sm:mt-5 rounded-full bg-[#14213e] text-sm font-medium text-white transition duration-200 hover:bg-[#243657] active:scale-[0.99]"
+                className="h-13 w-full mt-auto sm:mt-5 rounded-full bg-[#14213e] text-sm font-medium text-white transition duration-200 hover:bg-[#243657] active:scale-[0.99]"
               >
                 Login
               </button>
@@ -158,7 +158,8 @@ function Login() {
               <button
                 type="button"
                 onClick={handleGoogleLogin}
-                className="flex h-15 w-full items-center justify-center gap-8 rounded-full border border-[#c8e5f5] bg-white text-sm text-gray-500  hover:bg-[#8ECAE6] transition"
+                className="flex h-13
+               w-full items-center justify-center gap-8 rounded-full border border-[#c8e5f5] bg-white text-sm text-gray-500  hover:bg-blue-100 transition"
               >
                 {/* Google Icon */}
                 <svg viewBox="0 0 48 48" className="h-6 w-6" aria-hidden="true">
