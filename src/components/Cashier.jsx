@@ -19,7 +19,6 @@ export default function Cashier() {
   ]);
   const [commonItem, setCommonItem] = useState([
     { id: 101, name: "Baktol Lights", price: 10 },
-    { id: 102, name: "Bakal Solid", price: 9 },
     { id: 103, name: "Tapa", price: 9 },
     { id: 104, name: "Yero", price: 9 },
     { id: 105, name: "Mix", price: 9 },
@@ -31,7 +30,10 @@ export default function Cashier() {
     { id: 111, name: "Tanso D ", price: 350 },
     { id: 112, name: "Karton", price: 3 },
     { id: 113, name: "Waste", price: 1 },
-    { id: 114, name: "Puti", price: 5 },
+    { id: 114, name: "Tanso A", price: 750 },
+    { id: 115, name: "Tanso D ", price: 350 },
+    { id: 116, name: "Karton", price: 3 },
+    { id: 117, name: "Waste", price: 1 },
   ]);
 
   const [search, setSearch] = useState("");
@@ -194,7 +196,7 @@ export default function Cashier() {
 
               <input
                 type="text"
-                placeholder="Search product..."
+                placeholder="Search scrap..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="min-w-0 flex-1 border-l  text-blue-50 px-3 text-xs outline-none"
@@ -202,17 +204,77 @@ export default function Cashier() {
 
               <button
                 onClick={() => setSearch("")}
-                className="w-32 border-l text-blue-50 text-xs transition hover:bg-blue-200"
+                className="w-32 border-l text-blue-50 text-xs transition hover:bg-blue-900"
               >
                 Search
               </button>
             </div>
           </div>
+          <div className="grid grid-cols-4 border-2 p-4 border-blue-950 rounded-2xl mt-5  bg-[#0E172C]  ">
+            {commonItem.map((commonProduct) => (
+              <button
+                key={commonProduct.id}
+                onClick={() => addProduct(commonProduct)}
+                className="mt-5 m-1 h-13 w-auto rounded-xl  shadow-blue-[#0E172C] shadow-2xs drop-shadow-cyan-950
+               text-blue-50 bg-blue-950 inset-shadow-xs inset-shadow-[#8ECAE6]
+             transition hover:bg-blue-900 font-light"
+              >
+                {commonProduct.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       {/* rightside */}
-      <div className="flex flex-col gap-4">
-        <div className=" flex-2 border-2 rounded-2xl col-span-5  bg-[#0E172C]   "></div>
+      <div className="flex flex-col gap-4 ">
+        <div className=" flex-2 border-2 p-5 rounded-2xl col-span-5  bg-[#02050a]   ">
+          <div className="ml-5 md:h-40px">
+            <div className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b  border-gray-300 text-[11px] text-gray-500">
+              <div></div>
+              <div className="border-r px-2">Item</div>
+              <div className="border-r px-2">Qty</div>
+              <div className="border-r px-2">Price</div>
+              <div className="px-2">Total</div>
+            </div>
+
+            <div className="max-h-50 min-h-27.5 overflow-y-auto">
+              {cart.map((item) => (
+                <div
+                  key={item.id}
+                  className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b border-gray-200 text-[11px] text-gray-600"
+                >
+                  <button
+                    onClick={() => removeProduct(item.id)}
+                    className="flex items-center justify-center text-red-400 hover:text-red-600"
+                    title="Remove item"
+                  >
+                    <Trash2 size={11} />
+                  </button>
+
+                  <div className="border-r px-2 py-1">{item.name}</div>
+
+                  <div className="border-r px-2 py-1">{item.qty}</div>
+
+                  <div className="border-r px-2 py-1">
+                    {formatMoney(item.price)}
+                  </div>
+
+                  <div className="px-2 py-1">
+                    {formatMoney(item.qty * item.price)}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* TOTAL */}
+            <div className="mt-2 flex justify-end border-t border-gray-300 pt-2 text-xs">
+              <span className="mr-4 text-gray-600">Total :</span>
+
+              <strong className="mr-2">{formatMoney(total)}</strong>
+            </div>
+          </div>
+        </div>
+
         <div className=" flex-3 border-2 rounded-2xl col-span-5  bg-[#0E172C]  "></div>
       </div>
     </main>
@@ -333,52 +395,6 @@ export default function Cashier() {
 //             </div>
 
 //             {/* TABLE */}
-//             <div className="ml-5 md:h-40px">
-//               <div className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b border-gray-300 text-[11px] text-gray-500">
-//                 <div></div>
-//                 <div className="border-r px-2">Item</div>
-//                 <div className="border-r px-2">Qty</div>
-//                 <div className="border-r px-2">Price</div>
-//                 <div className="px-2">Total</div>
-//               </div>
-
-//               <div className="max-h-36.5 min-h-27.5 overflow-y-auto">
-//                 {cart.map((item) => (
-//                   <div
-//                     key={item.id}
-//                     className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b border-gray-200 text-[11px] text-gray-600"
-//                   >
-//                     <button
-//                       onClick={() => removeProduct(item.id)}
-//                       className="flex items-center justify-center text-red-400 hover:text-red-600"
-//                       title="Remove item"
-//                     >
-//                       <Trash2 size={11} />
-//                     </button>
-
-//                     <div className="border-r px-2 py-1">{item.name}</div>
-
-//                     <div className="border-r px-2 py-1">{item.qty}</div>
-
-//                     <div className="border-r px-2 py-1">
-//                       {formatMoney(item.price)}
-//                     </div>
-
-//                     <div className="px-2 py-1">
-//                       {formatMoney(item.qty * item.price)}
-//                     </div>
-//                   </div>
-//                 ))}
-//               </div>
-
-//               {/* TOTAL */}
-//               <div className="mt-2 flex justify-end border-t border-gray-300 pt-2 text-xs">
-//                 <span className="mr-4 text-gray-600">Total :</span>
-
-//                 <strong className="mr-2">{formatMoney(total)}</strong>
-//               </div>
-//             </div>
-//           </div>
 
 //           {/* CALCULATOR SECTION */}
 //           <div className="mt-5 grid flex-1 grid-cols-[1fr_100px] gap-5 sm:grid-cols-[1fr_110px]">
