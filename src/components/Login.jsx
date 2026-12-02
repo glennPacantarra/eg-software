@@ -3,6 +3,7 @@ import { useState } from "react";
 // import { Eye, EyeOff } from "lucide-react";
 import Footer from "./Footer";
 import { useNavigate } from "react-router-dom";
+import TextField from "@mui/material/TextField";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -87,7 +88,15 @@ function Login() {
             <form onSubmit={handleLogin} className="space-y-6 ">
               {/* Username */}
               <div>
-                <label
+                <TextField
+                  label="Username"
+                  placeholder="Enter user name"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  fullWidth
+                />
+                {/* <label
                   htmlFor="username"
                   className="mb-2 block text-base font-medium text-gray-800"
                 >
@@ -102,20 +111,20 @@ function Login() {
                   onChange={(e) => setUsername(e.target.value)}
                   required
                   className="h-13 w-full rounded-full border border-[#b9dff5] bg-white px-5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-e-blue-400 focus:ring-1 focus:ring-blue-400"
-                />
+                /> */}
               </div>
 
               {/* Password */}
               <div>
-                <label
+                {/* <label
                   htmlFor="password"
                   className="mb-2 block  text-base font-medium text-gray-800"
                 >
                   Password
-                </label>
+                </label> */}
 
                 <div className="relative">
-                  <input
+                  {/* <input
                     id="password"
                     type={showPassword ? "text" : "password"}
                     placeholder="Password"
@@ -123,6 +132,14 @@ function Login() {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     className="h-13 w-full rounded-full border border-[#b9dff5] bg-white px-5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-e-blue-400 focus:ring-1 focus:ring-blue-400"
+                  /> */}
+                  <TextField
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    label="Password"
+                    fullWidth
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
                   />
 
                   <button
@@ -148,7 +165,7 @@ function Login() {
               {/* Login Button */}
               <button
                 type="submit"
-                className="h-13 w-full mt-auto sm:mt-5 rounded-full bg-[#14213e] text-sm font-medium text-white transition duration-200 hover:bg-[#243657] active:scale-[0.99]"
+                className="h-13 w-full mt-auto sm:mt-5 rounded-sm bg-[#14213e] text-sm font-medium text-white transition duration-200 hover:bg-[#243657] active:scale-[0.99]"
               >
                 Login
               </button>
@@ -159,7 +176,7 @@ function Login() {
                 type="button"
                 onClick={handleGoogleLogin}
                 className="flex h-13
-               w-full items-center justify-center gap-8 rounded-full border border-[#c8e5f5] bg-white text-sm text-gray-500  hover:bg-blue-100 transition"
+               w-full items-center justify-center gap-8 rounded-sm border border-[#c8e5f5] bg-white text-sm text-gray-500  hover:bg-blue-100 transition"
               >
                 {/* Google Icon */}
                 <svg viewBox="0 0 48 48" className="h-6 w-6" aria-hidden="true">

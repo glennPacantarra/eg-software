@@ -9,6 +9,14 @@ import {
   DivideSquareIcon,
 } from "lucide-react";
 
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import { TableFooter } from "@mui/material";
 // import { products } from "./data/products";
 
 export default function Cashier() {
@@ -148,39 +156,41 @@ export default function Cashier() {
         {/* cashier info */}
         <div className=" hidden md:flex flex-1 pl-4  pt-4 rounded-2xl  bg-[#0E172C]  ">
           <div className="grid grid-cols-3 gap-2 text-[11px] w-full  text-gray-400">
-            <div className="grid-col-2 p-1.5 ">
+            <div className="grid-col-2 p-1.5 pb-10">
               <p className="font-sans font-extrabold text-lg">Cash Details</p>
               <div className="grid  grid-rows-3  ml-2 mt-2   ">
-                <div className="mt-2">
-                  Cash Spend :<span className="ml-2 text-gray-700">0.00</span>
+                <div className="mt-2 text-sm">
+                  Cash Spend :
+                  <span className="ml-2 text-sm text-gray-700">0.00</span>
                 </div>
-                <div className="mt-2">
+                <div className="mt-2 text-sm">
                   Total Cash Today :
-                  <span className="ml-2 text-gray-700">100,000.00</span>
+                  <span className="ml-2 text-sm text-gray-700">100,000.00</span>
                 </div>
-                <div className="mt-2">
+                <div className="mt-2 text-sm">
                   Cash On Hand :
-                  <span className="ml-2 text-gray-700">100,000.00</span>
+                  <span className="ml-2 text-sm text-gray-700">100,000.00</span>
                 </div>
               </div>
             </div>
             <div className="grid-col-2 p-1.5 ">
               <p className="font-sans font-extrabold text-lg">Cashier Info</p>
-              <div className="mt-2 ml-2.5">
+              <div className="mt-2 ml-2.5 text-sm">
                 Cashier:<span className="ml-2 text-gray-700">Glenn</span>
               </div>
-              <div className="mt-2 ml-2.5">
+              <div className="mt-2 ml-2.5 text-sm">
                 Weigher:<span className="ml-2 text-gray-700">Mak</span>
               </div>
             </div>
 
             <div className="grid-col-2 p-1.5 ">
               <p className="font-sans font-extrabold text-lg">Customer Info</p>
-              <div className="mt-2 ml-2.5">
+              <div className="mt-2 ml-2.5 text-sm">
                 Customer:<span className="ml-2 text-gray-700">John</span>
               </div>
-              <div className="mt-2 ml-2.5">
-                Status:<span className="ml-2 text-gray-700">Regular</span>
+              <div className="mt-2 ml-2.5 text-sm">
+                Status:
+                <span className="ml-2 text-gray-700 text-sm ">Regular</span>
               </div>
             </div>
           </div>
@@ -227,31 +237,32 @@ export default function Cashier() {
       </div>
       {/* rightside */}
       <div className="flex flex-col gap-4 ">
-        <div className=" flex-2 border-2 p-5 rounded-2xl col-span-5  bg-[#02050a]   ">
-          <div className="ml-5 md:h-40px">
-            <div className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b  border-gray-300 text-[11px] text-gray-500">
+        <div className=" flex-2 border-2 p-4 rounded-2xl col-span-5  bg-[#02050a]   ">
+          <div className=" md:h-40px mt-2">
+            {/* <div className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b  border-gray-300 text-[17px] text-cyan-50">
               <div></div>
-              <div className="border-r px-2">Item</div>
+
+              <div className="border-r px-2 pl-10">Item</div>
               <div className="border-r px-2">Qty</div>
               <div className="border-r px-2">Price</div>
               <div className="px-2">Total</div>
-            </div>
+            </div> */}
 
-            <div className="max-h-50 min-h-27.5 overflow-y-auto">
+            {/* <div className="max-h-50 min-h-27.5 overflow-y-auto">
               {cart.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b border-gray-200 text-[11px] text-gray-600"
+                  className="grid grid-cols-[24px_1fr_0.7fr_0.8fr_0.8fr] border-b border-gray-200 text-[18px] text-green-200"
                 >
                   <button
                     onClick={() => removeProduct(item.id)}
                     className="flex items-center justify-center text-red-400 hover:text-red-600"
                     title="Remove item"
                   >
-                    <Trash2 size={11} />
+                    <Trash2 size={18} />
                   </button>
 
-                  <div className="border-r px-2 py-1">{item.name}</div>
+                  <div className="border-r px-2 py-1 pl-10">{item.name}</div>
 
                   <div className="border-r px-2 py-1">{item.qty}</div>
 
@@ -264,14 +275,102 @@ export default function Cashier() {
                   </div>
                 </div>
               ))}
-            </div>
+            </div> */}
 
             {/* TOTAL */}
-            <div className="mt-2 flex justify-end border-t border-gray-300 pt-2 text-xs">
-              <span className="mr-4 text-gray-600">Total :</span>
+            {/* <div className="mt-2 flex justify-end border-t border-gray-300 pt-2 text-[20px]">
+              <span className="mr-4 text-blue-400">Total :</span>
 
-              <strong className="mr-2">{formatMoney(total)}</strong>
-            </div>
+              <strong className="mr-2 text-blue-500">
+                {formatMoney(total)}
+              </strong>
+            </div> */}
+            <TableContainer
+              component={Paper}
+              sx={{
+                backgroundColor: "#02050a",
+                overflowX: "hidden",
+                maxHeight: 400,
+                "& .MuiTableCell-head": {
+                  color: "#E9C46A",
+                },
+                "&::-webkit-scrollbar": {
+                  width: "8px", // Width of vertical scrollbar
+                },
+              }}
+            >
+              <Table
+                stickyHeader
+                sx={{
+                  minWidth: 700,
+                }}
+                aria-label="spanning table"
+              >
+                <TableHead
+                  sx={{
+                    "& .MuiTableCell-stickyHeader": {
+                      backgroundColor: "#080D1B",
+                      color: "#E9C46A",
+                    },
+                  }}
+                >
+                  <TableRow>
+                    <TableCell align="center">Remove Item</TableCell>
+                    <TableCell align="center">Item</TableCell>
+                    <TableCell align="center">Qty(kg)</TableCell>
+                    <TableCell align="center">Price</TableCell>
+                    <TableCell align="center">Total</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody
+                  sx={{ "& .MuiTableCell-root": { color: "#E9C46A" } }}
+                >
+                  {cart.map((item) => (
+                    <TableRow key={item.id}>
+                      <TableCell align="center">
+                        <button
+                          onClick={() => removeProduct(item.id)}
+                          className=" text-red-400 hover:text-red-600"
+                          title="Remove item"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </TableCell>
+                      <TableCell align="center">{item.name}</TableCell>
+                      <TableCell align="center">{item.qty}</TableCell>
+                      <TableCell align="center" component="th" scope="row">
+                        {formatMoney(item.price)}
+                      </TableCell>
+                      <TableCell align="center">
+                        {formatMoney(item.qty * item.price)}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+                <TableFooter
+                  sx={{
+                    position: "sticky",
+                    bottom: 0,
+                    zIndex: 2,
+                    backgroundColor: "#080D1B", // Solid background prevents rows from bleeding through
+                    "& .MuiTableCell-footer": {
+                      color: "#F8F5F0",
+                      fontWeight: "bold",
+                      borderTop: "2px solid #cbd5e1",
+                    },
+                  }}
+                >
+                  <TableRow>
+                    <TableCell colSpan={4} align="right">
+                      <strong>Total:</strong>
+                    </TableCell>
+                    <TableCell align="center">
+                      <strong>{formatMoney(total)}</strong>
+                    </TableCell>
+                  </TableRow>
+                </TableFooter>
+              </Table>
+            </TableContainer>
           </div>
         </div>
 
