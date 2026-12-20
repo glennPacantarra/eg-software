@@ -17,6 +17,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { TableFooter } from "@mui/material";
+import { Numpad } from "./Numpad";
 
 import { getScraps } from "../services/ScrapService";
 
@@ -120,7 +121,7 @@ export default function Cashier() {
     });
 
   return (
-    <main className="grid grid-cols-2 gap-8 min-h-screen border-5 pb-10 bg-white text-[#242424] p-2">
+    <main className="grid grid-cols-2 gap-8 max-h-screen pb-10 text-[#242424] p-2 overflow-y-hidden ">
       {/* MAIN LAYOUT */}
 
       {/* leftside */}
@@ -194,7 +195,7 @@ export default function Cashier() {
         </div>
 
         {/* scrap btn search section */}
-        <div className=" flex-3 rounded-2xl col-span-5 bg-[#0E172C]   ">
+        <div className="rounded-2xl col-span-5 bg-[#0E172C]">
           <SearchBox />
         </div>
       </div>
@@ -337,7 +338,9 @@ export default function Cashier() {
           </div>
         </div>
 
-        <div className=" flex-3 border-2 rounded-2xl col-span-5  bg-[#0E172C]  "></div>
+        <div className=" flex-3 border-2 rounded-2xl col-span-5  bg-[#0E172C]  border-green-500  ">
+          <Numpad />
+        </div>
       </div>
     </main>
   );

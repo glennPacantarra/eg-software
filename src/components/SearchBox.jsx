@@ -22,57 +22,35 @@ function SearchBox({ onSelectProduct }) {
     { id: 116, name: "Karton", price: 3 },
     { id: 117, name: "Waste", price: 1 },
   ]);
+
   const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState("");
   const [results, setResults] = useState([]);
+
   useEffect(() => {
-    if (search.length !== 0) {
-      const fetchSearch = async () => {
+    const fetchData = async () => {
+      if (search.length !== 0) {
         const response = await searchScraps(search);
-        console.log(response);
-        return response.data;
-      };
-      setResults[fetchSearch()];
-    }
-  });
-
-  const handleSelect = (item) => {
-    onSelectProduct(item); // SEND DATA TO CASHIER
-    setSearch("");
-    setResults([]);
-  };
-
-  const addProduct = (product) => {
-    setCart((current) => {
-      const existing = current.find((item) => item.id === product.id);
-
-      if (existing) {
-        return current.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
-        );
+        setResults(response);
+      } else {
+        setResults([]);
       }
+    };
 
-      return [
-        ...current,
-        {
-          ...product,
-          qty: 1,
-        },
-      ];
-    });
+    fetchData();
+  }, [search]);
+
+  const getClickedProduct = (clickedItem) => {
+    console.log(clickedItem);
   };
   return (
-    <div className=" flex-3 rounded-2xl col-span-5 bg-[#0E172C]   ">
-      <div className="grid grid-cols-6">
-        <div className="ml-15 mt-14 flex h-10 col-span-5 overflow-hidden rounded-xl border border-blue-200 ">
+    <div className=" flex-3 rounded-2xl  bg-[#0E172C] border-2">
+      <div className="grid grid-cols-6  ">
+        <div className="ml-15 mt-5 flex h-10 col-span-5 overflow-clip  rounded-xl border border-blue-200 ">
           <div className="flex m-5 items-center justify-center text-blue-300">
             <Search size={22} strokeWidth={1.2} />
           </div>
-          <Autocomplete
-            disablePortal
-            options={results}
-            sx={{ width: 300 }}
-            renderInput={(params) => <TextField {...params} label="Scraps" />}
-          />
+
           <input
             type="text"
             placeholder="Search scrap..."
@@ -89,6 +67,35 @@ function SearchBox({ onSelectProduct }) {
           </button>
         </div>
       </div>
+      {search.length > 0 && (
+        <div
+          className="absolute w-139 pr-5 pl-5 border-amber-50 ml-15 border-2 max-h-40 
+            overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-700 scroll-bar- rounded-2xl  bg-[#0E172C] shadow-xl"
+        >
+          {results.length > 0 ? (
+            results.map((result) => (
+              <div
+                key={result.id}
+                onClick={() =>
+                  getClickedProduct({
+                    name: result.scrap_name,
+                    price: result.price,
+                  })
+                }
+                className="flex text-amber-50 justify-between border-b  border-blue-800 p-2 text-xs hover:bg-blue-900 cursor-pointer"
+              >
+                <p>{result.scrap_name}</p>
+                <p>₱{result.price}</p>
+              </div>
+            ))
+          ) : (
+            <div className="p-3 text-center text- text-blue-300">
+              No results found.
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-4 border-2 p-4 border-blue-950 rounded-2xl mt-5  bg-[#0E172C]  ">
         {commonItem.map((commonProduct) => (
           <button
