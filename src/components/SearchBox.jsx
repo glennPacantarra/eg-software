@@ -44,7 +44,7 @@ function SearchBox({ onSelectProduct }) {
     console.log(clickedItem);
   };
   return (
-    <div className=" flex-3 rounded-2xl  bg-[#0E172C] border-2">
+    <div className=" flex-3">
       <div className="grid grid-cols-6  ">
         <div className="ml-15 mt-5 flex h-10 col-span-5 overflow-clip  rounded-xl border border-blue-200 ">
           <div className="flex m-5 items-center justify-center text-blue-300">
